@@ -1,0 +1,22 @@
+name: CI
+
+on: [push: branches: main, pull_request: branches: main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: get code
+        uses: actions/checkout@v6
+      
+      - name: set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      - name: install dependencies
+        run: npm install
+
+      - name: run tests
+        run: npm test
