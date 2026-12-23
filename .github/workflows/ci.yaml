@@ -6,7 +6,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
 
-    steps:
+  steps:
       - name: get code
         uses: actions/checkout@v6
       
@@ -19,4 +19,4 @@ jobs:
         run: npm install
 
       - name: run tests
-        run: npm test
+        run: npm test  
