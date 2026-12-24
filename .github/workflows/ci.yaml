@@ -11,6 +11,5 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: |
-          "Current date and time: $(date)"
+          date
           ls -la
-        
