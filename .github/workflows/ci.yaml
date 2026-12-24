@@ -1,22 +1,29 @@
 name: CI
 
-on: [push: branches: main, pull_request: branches: main]
+on: 
+  push: 
+    branches: 
+      - main,
+
+  pull_request: 
+    branches: 
+      -main
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
-  steps:
+    steps:
       - name: get code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       
       - name: set up Node.js
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v7
         with:
-          node-version: 20
+          node-version: 24
 
       - name: install dependencies
         run: npm install
 
       - name: run tests
-        run: npm test  
+        run: npm test
