@@ -12,5 +12,5 @@ jobs:
       - uses: actions/checkout@v6
       - run: |
           echo "Current date and time: $(date)"
-          ls la
+          ls -la
         
