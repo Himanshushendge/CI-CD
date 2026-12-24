@@ -11,6 +11,6 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: |
-          echo "Current date and time: $(date)"
+          "Current date and time: $(date)"
           ls -la
         
