@@ -1,29 +1,16 @@
-name: CI
+name: pushes to main and prints the date and the list of files
 
-on: 
-  push: 
-    branches: 
+on :
+  push:
+    branches:
       - main
 
-  pull_request: 
-    branches: 
-      -main
-
 jobs:
-  build:
+  print-date-and-files:
     runs-on: ubuntu-latest
-
     steps:
-      - name: get code
-        uses: actions/checkout@v6
-      
-      - name: set up Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-
-      - name: install dependencies
-        run: npm install
-
-      - name: run tests
-        run: npm test
+      - uses: actions/checkout@v6
+      - run: |
+          echo "Current date and time: $(date)"
+          ls la
+        
